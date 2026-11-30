@@ -1,22 +1,15 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -pthread -Wall -Wextra -Wpedantic -O2
-LDFLAGS = -pthread
+TARGET = pipegrep
+SOURCES = pipegrep.cpp
+HEADERS = BoundedBuffer.h
 
-.PHONY: all clean test benchmark
+.PHONY: all clean
 
-all: pipegrep
+all: $(TARGET)
 
-pipegrep: pipegrep.o
-	$(CXX) $(CXXFLAGS) pipegrep.o -o pipegrep $(LDFLAGS)
-
-pipegrep.o: pipegrep.cpp BoundedBuffer.h
-	$(CXX) $(CXXFLAGS) -c pipegrep.cpp -o pipegrep.o
-
-test: pipegrep
-	python3 tests/test_pipegrep.py ./pipegrep
-
-benchmark: pipegrep
-	python3 tests/benchmark.py ./pipegrep --output benchmark_results.md
+$(TARGET): $(SOURCES) $(HEADERS)
+	$(CXX) $(CXXFLAGS) $(SOURCES) -o $(TARGET)
 
 clean:
-	rm -f pipegrep pipegrep.o
+	rm -f $(TARGET)
