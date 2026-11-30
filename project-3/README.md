@@ -4,21 +4,15 @@
 
 Professor Mingming Chen
 
-Project 3 Team 5
+Project 3 Team 23
 
 Kamsi Ozorji and Khoa Bui
 
 # Pipelined File Search (pipegrep)
 
-A simplified grep in C++17, built as five `std::thread` stages connected by
-four bounded buffers:
-
-```text
-Stage 1 -> Buffer 1 -> Stage 2 -> Buffer 2 -> Stage 3 -> Buffer 3 -> Stage 4 -> Buffer 4 -> Stage 5
-```
-
-Stage 1 lists the current directory, stage 2 filters files, stage 3 reads
-lines, stage 4 keeps matching lines, and stage 5 prints them with the count.
+A simplified grep in C++17: five `std::thread` stages joined by four bounded
+buffers. Stage 1 lists the directory, 2 filters files, 3 reads lines, 4 keeps
+matches, 5 prints them and the count.
 
 ## Building and running
 
@@ -28,85 +22,56 @@ cd folder/to/search
 /path/to/pipegrep buffsize filesize uid gid "string"
 ```
 
-pipegrep searches the current working directory. `filesize`, `uid` and `gid`
-can be `-1` to turn that filter off. For example, `../pipegrep 10 100 -1 -1 "error"`
-searches files larger than 100 bytes.
-
-`make clean` removes the executable.
+Searches the current directory; `-1` turns off a filter. `make clean` removes
+the executable.
 
 ## Synchronization design
 
-All four buffers use `BoundedBuffer<Record>` in `BoundedBuffer.h`: a
-`std::queue` with one `std::mutex` and two condition variables,
-`spaceAvailable` and `dataAvailable`. Every wait uses a predicate, so a thread
-rechecks its condition after waking.
-
-- Buffers 1 and 2 hold `std::string` paths such as `./notes.txt`.
-- Buffers 3 and 4 hold `LineRecord` (filename, line number, line text).
+Every buffer is a `BoundedBuffer` (`BoundedBuffer.h`): a `std::queue`, one
+`std::mutex`, and condition variables for "space" and "data", always waited on
+with a predicate. Buffers 1–2 hold path strings (`./notes.txt`); buffers 3–4
+hold `LineRecord` (filename, line number, text).
 
 Critical sections:
 
-- **`push`**: wait for space, check `closed`, insert. The size check and the
-  insert must be one step, or two producers could overfill the buffer.
-- **`pop`**: wait for data, read the front record and remove it, as one step.
-- **`close`**: only sets `closed`. It is done under the lock so a waiting
-  thread cannot miss it and sleep forever.
-- **`ErrorReporter::report`**: only the `std::cerr` write, so error messages
-  from stages 2 and 3 do not mix.
+- **`push`**: wait for space, then insert, so the buffer cannot overfill.
+- **`pop`**: wait for data, then take the front record in one step.
+- **`close`**: set `closed` under the lock so no waiting thread misses it.
+- **`ErrorReporter::report`**: the `std::cerr` write, so messages do not mix.
 
-Notifications happen after unlocking. Reading files, matching and printing run
-with no lock held, and no thread holds one buffer's lock while waiting on
-another.
+No lock is held while reading files, matching or printing, or while waiting on
+another buffer.
 
 ## Termination and errors
 
-When a stage's input `pop` returns false, it calls `close()` on its output
-buffer, and the closure passes down the pipeline. `pop` returns false only when
-the buffer is closed and empty, so queued records are never lost. No filename
-or line value is used as an end marker.
-
-- **Bad arguments:** usage message on stderr, exit 1, no threads started.
-- **A file that cannot be inspected, opened or read:** reported on stderr and
-  skipped. The pipeline finishes normally, then exits 1.
-- **Fatal errors** (cannot open the directory, cannot create a thread):
-  reported, and all four buffers are closed so every thread finishes and is
-  joined. Exit 1.
+When a stage's `pop` returns false (buffer closed and empty), it closes its
+output buffer, so shutdown flows down the pipeline without losing records or
+reserving an end-marker value. Bad arguments and unreadable files are reported
+on stderr and exit 1; unreadable files are skipped first. A fatal error closes
+every buffer so all threads are joined, then exits 1.
 
 ## Performance experiment
 
-- **Dataset:** 32 hand-written `.txt` files in `dataset/`, 820 lines, about 30 KB, including a hidden file (`.hidden_notes.txt`) and an empty file (`empty.txt`)
-- **Command:** `pipegrep <buffsize> -1 -1 -1 "error"`, run inside `dataset/`
-- **Environment:** `gcc:13` Docker container (GCC 13.5.0, Debian) on Windows 11, 24 logical CPUs
-- **Timing:** wall clock with `date +%s.%N` before and after each run; output written to files in `output/`
+32 `.txt` files (about 30 KB) in `dataset/`, searched with
+`pipegrep <buffsize> -1 -1 -1 "error"` on `giant.utdallas.edu` (GCC 9.3.0,
+4 CPUs). Timed with `date +%s.%N`; output written to files outside `dataset/`.
 
 | buffsize | run 1 (ms) | run 2 (ms) | run 3 (ms) | mean (ms) |
-|---|---|---|---|---|
-| 1 | 77.6 | 74.1 | 76.1 | 75.9 |
-| 10 | 13.9 | 14.5 | 14.1 | 14.2 |
-| 100 | 5.6 | 5.5 | 6.0 | 5.7 |
+| -------- | ---------- | ---------- | ---------- | --------- |
+| 1        | 25.0       | 16.5       | 16.8       | 19.4      |
+| 10       | 10.1       | 9.6        | 8.5        | 9.4       |
+| 100      | 8.8        | 8.4        | 8.6        | 8.6       |
 
-All nine runs found 58 matches (the same as `grep -cF error`), produced
-identical records after sorting, and exited with 0.
-
-Buffer size 1 is about 13 times slower than 100. With one slot, the producer
-waits for the consumer after nearly every one of the 820 lines, so each line
-costs a wakeup and a context switch. Larger buffers let producers run ahead and
-block far less often.
+Every run found the same 58 records. Size 1 is about 2.3 times slower because
+the producer waits for the consumer after almost every line.
 
 ## Adding another worker
 
-We would add a second stage 3 worker. Stage 3 reads every byte and makes one
-record per line, while stages 1 and 2 handle only one record per file. Each
-worker reads whole files, so line order within a file is kept.
-
-Buffer 2 already works with two consumers, because `close()` wakes every
-waiter. Buffer 3 would have two producers, so it must close only after both
-finish: keep a count of active producers and let the last one call `close()`.
+A second stage 3 worker would help most, since stage 3 makes one record per
+line. Buffer 3 would then have two producers, so only the last one to finish
+should close it (tracked with a shared counter).
 
 ## Known limitations
 
-- Lines are split on `\n` only, so a `\r` from Windows line endings stays in
-  the printed text.
-- After a fatal error, stage 5 still prints the summary for the matches that
-  got through, then the program exits 1.
-- The experiment ran in Docker, not on cs1, cs2 or giant.
+- A `\r` from Windows line endings stays in the printed line.
+- After a fatal error, stage 5 still prints a summary before exiting 1.
