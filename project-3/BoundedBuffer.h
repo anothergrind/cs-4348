@@ -8,18 +8,20 @@
 #include <stdexcept>
 #include <utility>
 
+using namespace std;
+
 // A thread-safe FIFO. Closure preserves queued records and rejects new records.
 template <typename Record>
 class BoundedBuffer {
 public:
-    explicit BoundedBuffer(std::size_t capacity) : capacity(capacity) {
+    explicit BoundedBuffer(size_t capacity) : capacity(capacity) {
         if (capacity == 0) {
-            throw std::invalid_argument("buffer capacity must be at least 1");
+            throw invalid_argument("buffer capacity must be at least 1");
         }
     }
 
     bool push(Record record) {
-        std::unique_lock<std::mutex> lock(bufferMutex);
+        unique_lock<mutex> lock(bufferMutex);
         spaceAvailable.wait(lock, [this] {
             return closed || records.size() < capacity;
         });
@@ -28,7 +30,7 @@ public:
             return false;
         }
 
-        records.push(std::move(record));
+        records.push(move(record));
         lock.unlock();
         dataAvailable.notify_one();
         return true;
@@ -36,7 +38,7 @@ public:
 
     // false means that the buffer is closed AND all queued records are drained.
     bool pop(Record& record) {
-        std::unique_lock<std::mutex> lock(bufferMutex);
+        unique_lock<mutex> lock(bufferMutex);
         dataAvailable.wait(lock, [this] {
             return closed || !records.empty();
         });
@@ -45,7 +47,7 @@ public:
             return false;
         }
 
-        record = std::move(records.front());
+        record = move(records.front());
         records.pop();
         lock.unlock();
         spaceAvailable.notify_one();
@@ -54,7 +56,7 @@ public:
 
     void close() {
         {
-            std::lock_guard<std::mutex> lock(bufferMutex);
+            lock_guard<mutex> lock(bufferMutex);
             closed = true;
         }
         dataAvailable.notify_all();
@@ -62,11 +64,11 @@ public:
     }
 
 private:
-    std::queue<Record> records;
-    const std::size_t capacity;
-    std::mutex bufferMutex;
-    std::condition_variable spaceAvailable;
-    std::condition_variable dataAvailable;
+    queue<Record> records;
+    const size_t capacity;
+    mutex bufferMutex;
+    condition_variable spaceAvailable;
+    condition_variable dataAvailable;
     bool closed = false;
 };
 

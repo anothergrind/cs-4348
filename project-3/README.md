@@ -32,8 +32,7 @@ pipegrep searches the current working directory. `filesize`, `uid` and `gid`
 can be `-1` to turn that filter off. For example, `../pipegrep 10 100 -1 -1 "error"`
 searches files larger than 100 bytes.
 
-`make clean` removes the executable. `edge_cases/` holds a hidden file and an empty file;
-running pipegrep there for `"error"` should find 1 match.
+`make clean` removes the executable.
 
 ## Synchronization design
 
@@ -75,22 +74,22 @@ or line value is used as an end marker.
 
 ## Performance experiment
 
-- **Dataset:** 30 hand-written `.txt` files in `dataset/`, 813 lines, about 30 KB
+- **Dataset:** 32 hand-written `.txt` files in `dataset/`, 820 lines, about 30 KB, including a hidden file (`.hidden_notes.txt`) and an empty file (`empty.txt`)
 - **Command:** `pipegrep <buffsize> -1 -1 -1 "error"`, run inside `dataset/`
 - **Environment:** `gcc:13` Docker container (GCC 13.5.0, Debian) on Windows 11, 24 logical CPUs
 - **Timing:** wall clock with `date +%s.%N` before and after each run; output written to files in `output/`
 
 | buffsize | run 1 (ms) | run 2 (ms) | run 3 (ms) | mean (ms) |
 |---|---|---|---|---|
-| 1 | 52.3 | 63.9 | 51.0 | 55.7 |
-| 10 | 11.4 | 11.5 | 11.8 | 11.5 |
-| 100 | 4.6 | 3.8 | 4.6 | 4.3 |
+| 1 | 77.6 | 74.1 | 76.1 | 75.9 |
+| 10 | 13.9 | 14.5 | 14.1 | 14.2 |
+| 100 | 5.6 | 5.5 | 6.0 | 5.7 |
 
-All nine runs found 57 matches (the same as `grep -cF error`), produced
+All nine runs found 58 matches (the same as `grep -cF error`), produced
 identical records after sorting, and exited with 0.
 
 Buffer size 1 is about 13 times slower than 100. With one slot, the producer
-waits for the consumer after nearly every one of the 813 lines, so each line
+waits for the consumer after nearly every one of the 820 lines, so each line
 costs a wakeup and a context switch. Larger buffers let producers run ahead and
 block far less often.
 
