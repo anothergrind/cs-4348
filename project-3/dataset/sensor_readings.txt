@@ -1,0 +1,26 @@
+time   temp_c  humidity  status
+00:00  18.2    55        ok
+01:00  17.9    56        ok
+02:00  17.5    57        ok
+03:00  17.1    58        ok
+04:00  16.8    59        ok
+05:00  16.6    60        ok
+06:00  16.9    60        ok
+07:00  17.8    58        ok
+08:00  19.4    54        ok
+09:00  21.0    50        ok
+10:00  -99.0   -1        error sensor did not respond
+11:00  23.5    45        ok
+12:00  24.6    43        ok
+13:00  25.1    42        ok
+14:00  25.3    41        ok
+15:00  24.8    42        ok
+16:00  23.9    44        ok
+17:00  22.4    47        ok
+18:00  21.0    50        ok
+19:00  20.1    52        ok
+20:00  19.5    53        ok
+21:00  19.0    54        ok
+22:00  -99.0   -1        error sensor did not respond
+23:00  18.4    55        ok
+summary: 24 readings, 2 errors, average temp 20.6 excluding errors

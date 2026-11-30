@@ -1,0 +1,32 @@
+[app] version 2.4.1 started
+[app] user preferences loaded
+[app] theme set to dark
+[sync] contacting sync server
+[sync] 14 new items downloaded
+[sync] 2 local items uploaded
+[sync] error: item 88 has a conflicting edit, keeping the newer copy
+[ui] main window opened
+[ui] sidebar collapsed
+[editor] opened document "budget plan"
+[editor] autosave every 30 seconds
+[editor] autosave complete
+[editor] autosave complete
+[editor] spell check found 3 suggestions
+[editor] autosave complete
+[net] connection lost
+[net] retrying in 5 seconds
+[net] retrying in 10 seconds
+[net] connection restored
+[sync] error: upload of item 91 failed, will retry later
+[sync] retry of item 91 succeeded
+[editor] document closed
+[editor] opened document "trip notes"
+[editor] autosave complete
+[plugins] loading word counter
+[plugins] loading markdown preview
+[plugins] Error loading plugin "old-themes": not compatible
+[plugins] 2 of 3 plugins loaded
+[app] memory use 182 MB
+[app] update available: 2.4.2
+[app] user postponed update
+[app] shutting down

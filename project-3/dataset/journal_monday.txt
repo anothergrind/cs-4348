@@ -1,0 +1,21 @@
+Monday
+
+Woke up late again. The alarm went off but I turned it off in my sleep.
+Missed the bus by about a minute and had to walk to campus.
+
+The operating systems lecture was about semaphores. I think I finally
+get the difference between a counting semaphore and a binary one.
+The professor showed the bounded buffer problem with two semaphores
+and a mutex, and it clicked when she drew the slots on the board.
+
+Lunch was a sandwich from the student center. Too much mayonnaise.
+
+In the afternoon I worked on the project with my partner. We spent an
+hour chasing an error that turned out to be a missing unlock. Once we
+found it, everything ran. It is funny how one line can hang the
+whole program.
+
+Went to the gym for about forty minutes. Mostly running.
+
+Evening: dinner with roommates, then homework until midnight.
+Tomorrow I want to start the readme early instead of the night before.

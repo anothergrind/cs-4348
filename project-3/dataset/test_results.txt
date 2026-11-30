@@ -1,0 +1,28 @@
+Test run started
+
+test_parse_positive_number ............ passed
+test_parse_negative_one ............... passed
+test_parse_trailing_text .............. passed
+test_parse_empty_string ............... passed
+test_buffer_push_pop_order ............ passed
+test_buffer_capacity_one .............. passed
+test_buffer_close_drains_queue ........ passed
+test_buffer_close_wakes_waiters ....... passed
+test_filter_size_strictly_greater ..... passed
+test_filter_uid_match ................. passed
+test_filter_gid_match ................. passed
+test_skip_directory ................... passed
+test_skip_symlink ..................... passed
+test_empty_file ....................... passed
+test_last_line_without_newline ........ passed
+test_line_with_leading_spaces ......... passed
+test_multiple_matches_one_line ........ passed
+test_case_sensitive ................... passed
+test_special_characters_literal ....... passed
+test_unreadable_file .................. failed
+    expected exit status 1, got 0
+    error message was printed but the flag was not set
+test_no_matches ....................... passed
+test_large_file ....................... passed
+
+22 tests, 21 passed, 1 failed

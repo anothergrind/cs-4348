@@ -1,0 +1,29 @@
+[    0.000000] Linux version 6.1.0 (builder@host) (gcc 12.2.0)
+[    0.000000] Command line: BOOT_IMAGE=/vmlinuz root=/dev/sda1 ro quiet
+[    0.004512] BIOS-provided physical RAM map:
+[    0.012030] DMI: Generic Laptop/Board, BIOS 1.08 03/14/2025
+[    0.120441] Memory: 16234508K available
+[    0.250100] smpboot: CPU0: Intel Core processor
+[    0.301876] smp: Brought up 1 node, 8 CPUs
+[    0.512330] PCI: Using configuration type 1 for base access
+[    0.890112] ACPI: Interpreter enabled
+[    1.002345] usb 1-1: new high-speed USB device number 2
+[    1.204411] input: USB Keyboard as /devices/pci0000:00/usb1/1-1
+[    1.500231] sd 0:0:0:0: [sda] 976773168 512-byte logical blocks
+[    1.734002] EXT4-fs (sda1): mounted filesystem with ordered data mode
+[    2.100554] systemd[1]: Detected architecture x86-64.
+[    2.441209] wlan0: authenticate with access point
+[    2.450032] wlan0: associated
+[    3.012874] bluetooth: hci0: firmware error, retrying load
+[    3.115320] bluetooth: hci0: firmware loaded
+[    5.330198] audit: type=1400 apparmor="STATUS"
+[   12.880441] usb 1-2: device descriptor read/64, error -71
+[   13.002113] usb 1-2: new full-speed USB device number 3
+[   13.210001] usb 1-2: device not accepting address 3, error -71
+[   13.211442] usb usb1-port2: unable to enumerate USB device
+[   45.661290] EXT4-fs (sda1): re-mounted. Quota mode: none.
+[  120.004432] wlan0: deauthenticating by local choice
+[  121.552908] wlan0: authenticate with access point
+[  121.570045] wlan0: associated
+[  300.100245] thermal thermal_zone0: critical temperature reached
+[  300.100801] thermal thermal_zone0: fan speed increased

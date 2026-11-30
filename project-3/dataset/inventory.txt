@@ -1,0 +1,24 @@
+Lab inventory, room 2.104
+
+item                     count   condition
+desktop computers        24      good
+monitors                 26      good, 2 spares
+keyboards                30      good
+mice                     28      2 missing
+network switch           2       good
+power strips             14      1 burned out
+projector                1       good
+projector remote         1       battery low
+whiteboard markers       40      half are dry
+erasers                  3       good
+chairs                   26      1 broken wheel
+tables                   13      good
+printer                  1       shows a paper error at times
+spare toner              2       good
+ethernet cables          35      good
+usb hubs                 6       good
+headsets                 12      3 with a broken mic
+first aid kit            1       restocked in october
+
+Counted on November 18. The count for mice was an error last time,
+it said 30 but two were already missing then.

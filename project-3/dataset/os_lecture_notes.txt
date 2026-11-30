@@ -1,0 +1,33 @@
+Lecture 9: Processes and Threads
+
+A process is a program in execution. It has its own address space,
+open files, and at least one thread of control.
+
+A thread is a unit of scheduling inside a process. Threads in the same
+process share code, data and open files, but each has its own stack,
+registers and program counter.
+
+Why use threads?
+  - Responsiveness: one thread can wait on input while another works
+  - Resource sharing: threads share memory without extra setup
+  - Economy: creating a thread is cheaper than creating a process
+  - Scalability: threads can run on different cores at the same time
+
+User threads vs kernel threads
+  Many-to-one: many user threads map to one kernel thread
+  One-to-one: each user thread maps to a kernel thread (Linux does this)
+  Many-to-many: many user threads multiplexed on fewer kernel threads
+
+Common error: assuming two threads will run in a fixed order.
+The scheduler may interleave them in any order, so shared data must
+be protected.
+
+Race condition: the result depends on the timing of the threads.
+Critical section: the part of the code that touches shared data.
+
+Requirements for a critical section solution
+  1. Mutual exclusion
+  2. Progress
+  3. Bounded waiting
+
+Next lecture: mutex locks, semaphores and condition variables.

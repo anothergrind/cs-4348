@@ -1,0 +1,31 @@
+Deadlock study notes
+
+Deadlock happens when a set of threads each wait for a resource held
+by another thread in the set, so none of them can ever continue.
+
+Four necessary conditions (all must hold)
+  1. Mutual exclusion: a resource can be held by one thread at a time
+  2. Hold and wait: a thread holds one resource while waiting for another
+  3. No preemption: a resource cannot be taken away from a thread
+  4. Circular wait: a cycle of threads each waiting on the next
+
+Ways to handle it
+  Prevention: break one of the four conditions
+  Avoidance: only grant requests that keep the system in a safe state
+  Detection and recovery: let it happen, find the cycle, then fix it
+  Ignore it: what most desktop operating systems do
+
+Example of circular wait
+  Thread A locks mutex 1, then tries to lock mutex 2
+  Thread B locks mutex 2, then tries to lock mutex 1
+  If both get their first lock, both wait forever
+
+Simple fix: always lock the mutexes in the same global order.
+
+Banker's algorithm
+  Each thread declares its maximum need in advance.
+  A request is granted only if the system stays in a safe state.
+
+A typical exam error is mixing up deadlock and starvation.
+Starvation means a thread waits a very long time, but others still run.
+Deadlock means nobody in the cycle can run at all.

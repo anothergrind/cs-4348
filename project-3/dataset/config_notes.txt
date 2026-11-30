@@ -1,0 +1,30 @@
+Notes on the web server config
+
+port = 8080
+  Use 80 in production behind the load balancer.
+
+workers = 8
+  One per core is a good start. More workers did not help in testing.
+
+timeout = 30
+  Requests longer than this are cut off. Report exports hit this limit.
+
+log_level = info
+  Switch to debug only while chasing a problem, it fills the disk fast.
+
+log_file = /var/log/app/server.log
+  Rotated every night, seven days kept.
+
+max_upload_mb = 20
+  Larger uploads return error 413 to the client.
+
+cache_dir = /var/cache/app
+  Must exist and be writable, or the server logs a warning at startup.
+
+database_url = set through an environment variable, never in this file
+
+tls = off
+  TLS is handled by the load balancer.
+
+session_store = disk
+  Falls back to memory if the disk is full. Sessions are lost on restart.

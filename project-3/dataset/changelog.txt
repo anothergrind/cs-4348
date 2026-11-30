@@ -1,0 +1,11 @@
+changelog for project 3
+
+2026-11-28  added the readme sections for the experiment
+2026-11-27  fixed an error where the exit status stayed 0 after a read failure
+2026-11-26  tested with buffer size 1, 10 and 100
+2026-11-25  moved output files outside the searched folder
+2026-11-24  stage 2 now uses lstat so symlinks are skipped
+2026-11-23  added the bounded buffer class with close()
+2026-11-22  first version of the five stage pipeline
+2026-11-21  read the spec and planned the stages
+the last line has no newline at the end, and it mentions error once

@@ -1,0 +1,26 @@
+Five Threads
+
+The first one walks the folder halls
+and calls out every name it sees,
+it drops them one by one in line
+and never waits except for space.
+
+The second checks each name it gets,
+the size, the owner, and the group,
+and passes on the ones that fit
+to someone waiting down the loop.
+
+The third one opens up the files
+and reads them slowly, line by line,
+it counts each row and sends it on
+with name and number, neatly signed.
+
+The fourth one looks for just one word
+and throws away the lines that miss,
+no error in its patient search,
+it only keeps the lines like this.
+
+The last one prints what reaches it
+and counts them as the records fall,
+and when the final buffer closes
+it tells you how it found them all.

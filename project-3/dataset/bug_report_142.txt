@@ -1,0 +1,31 @@
+Bug 142: Checkout button does nothing on mobile
+
+Reported by: QA team
+Priority: high
+Status: open
+
+Steps to reproduce
+  1. Open the store on a phone browser
+  2. Add any item to the cart
+  3. Go to the cart page
+  4. Tap "Checkout"
+
+Expected
+  The payment page opens.
+
+Actual
+  Nothing happens. The button changes color but the page stays the same.
+
+Console output
+  Uncaught TypeError: cannot read properties of undefined (reading 'total')
+  at cart.js line 214
+
+Notes
+  Works on desktop browsers.
+  Happens on both Android and iPhone.
+  Started after the release on the 14th.
+  The error goes away if the page is refreshed once before checkout,
+  so the cart total might not be loaded yet when the button is tapped.
+
+Possible fix
+  Disable the button until the cart total has loaded.

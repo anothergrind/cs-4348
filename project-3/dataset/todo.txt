@@ -1,0 +1,22 @@
+To do this week
+
+[x] submit project 2 demo sign up
+[x] read chapter 6 on synchronization
+[ ] finish project 3 pipeline
+[ ] write the project 3 readme
+[ ] run the buffer size experiment three times each
+[ ] email the TA about the error in the homework 4 answer key
+[ ] study for the quiz on deadlocks
+[x] pay the phone bill
+[ ] return library books
+[ ] call grandma on sunday
+[ ] fix the bike tire
+[x] buy groceries
+[ ] clean the desk
+[ ] back up laptop to the external drive
+[ ] renew parking permit
+[ ] update resume with the internship
+[ ] apply to two more summer positions
+[x] sign up for spring classes
+[ ] book a dentist appointment
+[ ] check why the printer shows a paper error every morning

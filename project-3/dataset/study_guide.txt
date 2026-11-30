@@ -1,0 +1,32 @@
+Exam 2 study guide: synchronization
+
+Mutex
+  Only one thread holds it at a time.
+  The thread that locks it must be the one that unlocks it.
+
+Condition variable
+  Lets a thread sleep until some condition might be true.
+  Always wait in a loop or with a predicate, because of spurious wakeups.
+  wait() releases the mutex while sleeping and takes it back on wakeup.
+  notify_one wakes one waiter, notify_all wakes every waiter.
+
+Semaphore
+  A counter with wait (P) and signal (V).
+  Counting semaphores track how many slots or items are available.
+  A binary semaphore can act like a lock.
+
+Bounded buffer with semaphores
+  empty starts at N, full starts at 0, mutex protects the buffer
+  producer: wait(empty), lock, insert, unlock, signal(full)
+  consumer: wait(full), lock, remove, unlock, signal(empty)
+
+Common error on past exams
+  Doing wait(mutex) before wait(empty) in the producer.
+  If the buffer is full the producer sleeps while holding the mutex,
+  and the consumer can never get in. That is a deadlock.
+
+Readers-writers
+  Many readers at once, or one writer alone.
+  The first reader locks out writers, the last reader lets them in.
+
+Practice: trace the bounded buffer with N = 1 and two producers.

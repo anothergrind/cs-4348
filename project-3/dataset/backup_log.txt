@@ -1,0 +1,28 @@
+Backup job started: nightly home folder backup
+Source: /home/student
+Destination: /mnt/backup/nightly
+Scanning files...
+Found 18,442 files, 23.1 GB
+Comparing with last backup...
+3,102 files changed since last backup
+Copying Documents/ ... done
+Copying Pictures/ ... done
+Copying Music/ ... done
+Copying Projects/cs4348/ ... done
+Copying Projects/website/ ... done
+Copying .config/ ... done
+Skipping .cache/ (excluded)
+Skipping Downloads/ (excluded)
+Copying Videos/ ... error: file is open in another program: Videos/lecture9.mp4
+Copying Videos/ ... continued with 1 file skipped
+Verifying checksums...
+Checksum mismatch on Pictures/2026/beach_04.jpg, copying again
+Checksum ok on second try
+Verifying checksums... done
+Removing backups older than 30 days...
+Removed 2 old backups, freed 41.7 GB
+Backup job finished
+Files copied: 3,101
+Files skipped: 1
+Errors: 1
+Time taken: 12 minutes 48 seconds

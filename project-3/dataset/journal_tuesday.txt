@@ -1,0 +1,22 @@
+Tuesday
+
+Got up on time today. Small victory.
+
+Morning class was statistics. We covered standard error and confidence
+intervals. The homework is due Thursday, which is fine.
+
+Between classes I sat in the library and read the project spec again.
+There are more edge cases than I first thought: empty files, a last
+line with no newline, files exactly at the size limit, symbolic links.
+I wrote them all down so we can test each one.
+
+My partner sent a message saying the output looked right on the
+example. We still need to try a buffer size of one, because that is
+where a mistake in the waiting logic would show up.
+
+Afternoon was quiet. Did laundry and called home.
+
+At night we tested on the department server. No hangs, no crashes.
+The only problem was a typo in the usage message, which we fixed.
+
+Plan for tomorrow: generate the test files and time the runs.

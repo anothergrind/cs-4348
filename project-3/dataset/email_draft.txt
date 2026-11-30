@@ -1,0 +1,22 @@
+To: course TA
+Subject: Question about homework 4, problem 3
+
+Hi,
+
+I hope your week is going well. I have a question about problem 3 on
+homework 4, the one about the readers-writers lock.
+
+In the posted answer key, the writer releases the mutex before it
+decrements the reader count. I think this might be an error, because
+a reader could check the count in between and see the old value.
+When I trace it with two readers and one writer, I get a case where
+the writer and a reader are both inside the critical section.
+
+Could you take a look and let me know if I am reading it wrong? I may
+be missing something about how the second semaphore is used.
+
+I am also free during your Thursday office hours if it is easier to
+go over it in person.
+
+Thank you for your help,
+A student in section 505

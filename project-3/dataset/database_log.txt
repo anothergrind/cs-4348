@@ -1,0 +1,27 @@
+LOG:  database system is ready to accept connections
+LOG:  checkpoint starting: time
+LOG:  checkpoint complete: wrote 412 buffers
+LOG:  connection received: host=10.0.0.12 port=51422
+LOG:  connection authorized: user=webapp database=shop
+LOG:  duration: 2.114 ms  statement: SELECT * FROM products WHERE id = 7
+LOG:  duration: 0.982 ms  statement: SELECT name FROM users WHERE id = 31
+ERROR:  duplicate key value violates unique constraint "users_email_key"
+DETAIL:  Key (email)=(someone@example.com) already exists.
+LOG:  duration: 3.450 ms  statement: UPDATE carts SET total = 59.90 WHERE id = 12
+LOG:  connection received: host=10.0.0.15 port=51501
+LOG:  connection authorized: user=report database=shop
+LOG:  duration: 1840.221 ms  statement: SELECT * FROM orders ORDER BY created_at
+WARNING:  query took longer than 1 second
+ERROR:  relation "order_items_old" does not exist
+LOG:  could not receive data from client: an error occurred, connection reset
+LOG:  disconnection: session time: 0:04:12.554 user=report
+LOG:  checkpoint starting: time
+LOG:  checkpoint complete: wrote 98 buffers
+LOG:  autovacuum: processing table "orders"
+LOG:  autovacuum: finished table "orders"
+ERROR:  deadlock detected
+DETAIL:  Process 4411 waits for ShareLock on transaction 9912; blocked by process 4420.
+HINT:  See server log for query details.
+LOG:  duration: 0.721 ms  statement: COMMIT
+LOG:  received fast shutdown request
+LOG:  database system is shut down

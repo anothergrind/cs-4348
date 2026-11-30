@@ -1,0 +1,31 @@
+Bug 143: Report export creates an empty file
+
+Reported by: support desk
+Priority: medium
+Status: in progress
+
+Steps to reproduce
+  1. Log in as an admin
+  2. Open Reports, then Monthly Sales
+  3. Choose October and click "Export CSV"
+
+Expected
+  A CSV file with one row per order.
+
+Actual
+  The download finishes but the file is 0 bytes.
+
+Server log around that time
+  INFO  export started for 2026-10
+  INFO  1,284 rows selected
+  error writing export: stream closed before flush
+  INFO  export finished
+
+Notes
+  Smaller months like February export fine.
+  The stream seems to close when the request times out at 30 seconds.
+  Big months take longer than that to write.
+
+Possible fix
+  Generate the export in the background and email a link when done,
+  or raise the timeout for this endpoint only.

@@ -1,0 +1,30 @@
+make: Entering directory '/home/student/project'
+g++ -std=c++17 -Wall -c main.cpp -o main.o
+g++ -std=c++17 -Wall -c parser.cpp -o parser.o
+parser.cpp: In function 'int parseNumber(const string&)':
+parser.cpp:42:9: warning: unused variable 'sign' [-Wunused-variable]
+g++ -std=c++17 -Wall -c lexer.cpp -o lexer.o
+lexer.cpp:17:5: error: 'vector' was not declared in this scope
+lexer.cpp:17:5: note: suggested alternative: 'std::vector'
+lexer.cpp:31:12: error: expected ';' before 'return'
+make: *** [Makefile:12: lexer.o] Error 1
+make: Leaving directory '/home/student/project'
+
+--- second attempt after fixing includes ---
+
+make: Entering directory '/home/student/project'
+g++ -std=c++17 -Wall -c lexer.cpp -o lexer.o
+g++ -std=c++17 -Wall -c table.cpp -o table.o
+table.cpp:88:20: warning: comparison of integer expressions of different signedness
+g++ -std=c++17 -Wall main.o parser.o lexer.o table.o -o calc
+/usr/bin/ld: table.o: in function 'Table::lookup':
+table.cpp:(.text+0x1a4): undefined reference to 'hashKey(std::string const&)'
+collect2: error: ld returned 1 exit status
+make: *** [Makefile:20: calc] Error 1
+
+--- third attempt after adding hash.cpp ---
+
+g++ -std=c++17 -Wall -c hash.cpp -o hash.o
+g++ -std=c++17 -Wall main.o parser.o lexer.o table.o hash.o -o calc
+make: Leaving directory '/home/student/project'
+build finished with 0 errors and 2 warnings

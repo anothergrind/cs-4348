@@ -1,0 +1,32 @@
+Common C++ compiler messages and what they usually mean
+
+error: 'cout' was not declared in this scope
+    Missing #include <iostream> or missing std:: in front of cout.
+
+error: expected ';' before '}' token
+    A statement on the line above is missing its semicolon.
+
+error: no matching function for call to 'foo(int, int)'
+    The arguments do not match any version of foo. Check the types.
+
+error: 'x' was not declared in this scope
+    Typo in the name, or x was declared inside a different block.
+
+undefined reference to 'bar()'
+    This is a linker error, not a compiler error. The function was
+    declared but its .cpp file was not compiled or linked.
+
+warning: unused variable 'count'
+    Not an error, but it often points to a bug where the wrong
+    variable is being used.
+
+warning: comparison of integer expressions of different signedness
+    Comparing an int to a size_t. Usually harmless, but can bite
+    when the int is negative.
+
+error: use of deleted function 'std::thread::thread(const std::thread&)'
+    Threads cannot be copied. Use std::move or store them in a vector
+    with emplace_back.
+
+Tip: always fix the first error first. Later errors are often caused
+by the first one and disappear once it is fixed.

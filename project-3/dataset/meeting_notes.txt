@@ -1,0 +1,30 @@
+Team meeting, Tuesday afternoon
+
+Attendees: four people, one joined late
+
+1. Status of the login page
+   - Design is done and approved
+   - Front end is about 70 percent finished
+   - The password reset email still has a typo in the subject line
+
+2. Database migration
+   - Test migration ran on a copy of production last night
+   - One table failed with an encoding error on old customer names
+   - Plan: convert those rows first, then rerun the migration
+
+3. Testing
+   - Unit tests pass on everyone's machine
+   - The CI server shows a flaky test in the payment module
+   - Someone will look at the timing in that test this week
+
+4. Release date
+   - Target stays at the end of next month
+   - If the migration error is not fixed by Friday we push it one week
+
+Action items
+   - Fix the typo in the reset email
+   - Convert the old customer names and rerun the migration
+   - Look into the flaky payment test
+   - Send a summary of this meeting to the whole group
+
+Next meeting is the same time next week.

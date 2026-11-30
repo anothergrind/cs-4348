@@ -1,0 +1,32 @@
+2026-11-20 08:00:01 INFO  server starting on port 8080
+2026-11-20 08:00:01 INFO  loading configuration from /etc/app/server.conf
+2026-11-20 08:00:02 INFO  connected to database primary
+2026-11-20 08:00:02 WARN  cache directory missing, creating a new one
+2026-11-20 08:00:03 INFO  worker pool started with 8 threads
+2026-11-20 08:01:15 INFO  GET /index.html 200 12ms
+2026-11-20 08:01:16 INFO  GET /style.css 200 3ms
+2026-11-20 08:01:16 INFO  GET /favicon.ico 404 1ms
+2026-11-20 08:02:40 ERROR upstream timeout on /api/orders
+2026-11-20 08:02:40 INFO  retrying request to /api/orders
+2026-11-20 08:02:41 INFO  GET /api/orders 200 840ms
+2026-11-20 08:05:12 INFO  POST /api/login 200 45ms
+2026-11-20 08:05:13 INFO  POST /api/login 401 20ms
+2026-11-20 08:05:14 WARN  three failed logins for user guest
+2026-11-20 08:07:30 error writing session file: disk quota exceeded
+2026-11-20 08:07:31 INFO  falling back to in-memory sessions
+2026-11-20 08:10:00 INFO  health check ok
+2026-11-20 08:15:00 INFO  health check ok
+2026-11-20 08:18:22 INFO  GET /api/products 200 31ms
+2026-11-20 08:18:25 INFO  GET /api/products?page=2 200 29ms
+2026-11-20 08:19:01 error parsing request body: unexpected end of JSON
+2026-11-20 08:19:01 INFO  POST /api/cart 400 2ms
+2026-11-20 08:20:00 INFO  health check ok
+2026-11-20 08:22:47 INFO  GET /api/cart 200 18ms
+2026-11-20 08:25:00 INFO  health check ok
+2026-11-20 08:26:13 WARN  slow query took 1200ms
+2026-11-20 08:30:00 INFO  health check ok
+2026-11-20 08:31:09 error connection reset by peer while sending response
+2026-11-20 08:31:10 INFO  client reconnected
+2026-11-20 08:35:00 INFO  health check ok
+2026-11-20 08:40:00 INFO  shutting down for scheduled maintenance
+2026-11-20 08:40:01 INFO  all workers stopped cleanly

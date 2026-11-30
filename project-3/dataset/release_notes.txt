@@ -1,0 +1,25 @@
+Release notes, version 2.4.2
+
+New
+  - Dark theme now applies to the settings window too
+  - Documents can be exported to PDF
+  - Keyboard shortcut to duplicate a line
+
+Improved
+  - Sync is about 30 percent faster on large folders
+  - Search results show the line number next to each match
+  - Startup time reduced on older laptops
+
+Fixed
+  - Fixed an error where autosave could overwrite a newer copy
+  - Fixed a crash when opening a file with a very long first line
+  - Fixed the word counter ignoring the last line of a file
+    when it did not end with a newline
+  - Fixed an error message that showed the wrong file name
+  - Fixed the sidebar not remembering its width
+
+Known issues
+  - The "old-themes" plugin is no longer supported
+  - Printing in duplex may fall back to single sided on some printers
+
+Thanks to everyone who sent in bug reports.

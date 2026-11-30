@@ -1,0 +1,26 @@
+09:00:00 ping gateway 192.168.1.1 time=2 ms
+09:00:01 ping gateway 192.168.1.1 time=3 ms
+09:00:02 ping gateway 192.168.1.1 time=2 ms
+09:00:03 ping 8.8.8.8 time=18 ms
+09:00:04 ping 8.8.8.8 time=17 ms
+09:00:05 ping 8.8.8.8 request timed out
+09:00:06 ping 8.8.8.8 request timed out
+09:00:07 ping 8.8.8.8 time=95 ms
+09:00:08 ping 8.8.8.8 time=21 ms
+09:00:10 dns lookup example.com ok 14 ms
+09:00:12 dns lookup files.internal error: no such host
+09:00:13 dns lookup files.internal error: no such host
+09:00:20 switched dns server to 192.168.1.1
+09:00:21 dns lookup files.internal ok 3 ms
+09:01:00 download test 48.2 Mbps
+09:01:30 upload test 11.7 Mbps
+09:02:00 wifi signal -61 dBm
+09:05:00 wifi signal -74 dBm
+09:05:01 wifi roamed to access point upstairs
+09:05:02 wifi signal -55 dBm
+09:10:00 vpn connecting
+09:10:03 vpn authentication error, retrying
+09:10:06 vpn connected
+09:15:00 ping gateway 192.168.1.1 time=2 ms
+09:15:01 ping 8.8.8.8 time=19 ms
+09:20:00 test finished, 2 packets lost out of 40

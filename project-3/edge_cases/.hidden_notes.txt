@@ -1,0 +1,7 @@
+Hidden file for testing.
+
+pipegrep should still search this file, because the spec says to
+include hidden files in the current directory.
+
+If this line shows up in the output, the hidden file was searched
+and there was no error in the directory scan.

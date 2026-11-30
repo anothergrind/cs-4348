@@ -1,0 +1,26 @@
+Book summary: a short history of computing
+
+Chapter 1 covers early mechanical calculators and the idea of a
+machine that follows a list of instructions.
+
+Chapter 2 is about the first electronic computers during and after
+the war. They filled whole rooms and were programmed by plugging
+cables into panels. A single wrong cable meant hours of searching.
+
+Chapter 3 introduces stored programs, where the instructions live in
+the same memory as the data. This made computers far easier to change.
+
+Chapter 4 describes batch processing. Users handed in decks of cards
+and came back hours later for the printout. One typing error on a card
+could waste a whole day.
+
+Chapter 5 is about time sharing and the first operating systems that
+let many users work at once. This is where scheduling, memory
+protection and file systems became important.
+
+Chapter 6 covers personal computers, and chapter 7 covers networks and
+the internet.
+
+Overall the book is easy to read. The author explains each idea with a
+story instead of a formula, which makes it a good fit for beginners.
+My only complaint is that the last chapter feels rushed.

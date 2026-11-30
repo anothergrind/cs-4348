@@ -1,0 +1,22 @@
+07:58:12 printer powered on
+07:58:40 self test passed
+07:59:01 paper tray 1: letter, 120 sheets
+07:59:01 paper tray 2: empty
+08:02:15 job 501 received from laptop-3, 4 pages
+08:02:30 job 501 printed
+08:10:44 job 502 received from desk-pc, 12 pages
+08:11:02 paper error: sheet misfeed in tray 1
+08:11:40 paper error cleared by user
+08:12:30 job 502 printed
+08:30:00 toner level 18 percent
+08:45:19 job 503 received from laptop-7, 1 page
+08:45:25 job 503 printed
+09:05:00 job 504 received from desk-pc, 30 pages
+09:06:10 paper jam in the rear door
+09:07:55 paper jam cleared
+09:09:40 job 504 printed
+09:30:00 toner level 15 percent, order a new cartridge soon
+10:00:02 job 505 received from laptop-3, 2 pages, duplex
+10:00:20 duplex unit error, printing single sided instead
+10:00:41 job 505 printed
+11:15:00 entering sleep mode

@@ -1,0 +1,22 @@
+Partner: hey did you pull my latest changes
+Me: yes just now, it builds
+Partner: nice. try buffer size 1, that is the one i was worried about
+Me: ok running it
+Me: it finished, no hang
+Partner: good. what about the folder with the symlink and the fifo
+Me: both skipped, it only printed the two real files
+Partner: perfect
+Me: one thing, if i chmod a file so it cannot be read we print an error
+Me: but should the exit code be 1 after that
+Partner: yes the spec says nonzero after finishing the pipeline
+Me: ok it returns 1, i checked with echo $?
+Partner: and the summary line is still last?
+Me: yes, errors go to stderr so they do not mix in
+Partner: great. i will start the readme tonight
+Me: i can do the experiment part, i need 30 files at least
+Partner: use a mix of logs and notes, not all the same size
+Me: sounds good
+Partner: also keep the output outside the dataset folder
+Me: right, otherwise it searches its own output
+Partner: lol yes
+Me: talk tomorrow
